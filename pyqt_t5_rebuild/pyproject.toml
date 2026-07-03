@@ -1,0 +1,43 @@
+﻿[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-translator"
+version = "1.0.1"
+description = "An offline desktop translator built with PyQt6 and a local T5 model"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "AGPL-3.0-only"}
+dependencies = [
+    "PyQt6>=6.6",
+    "transformers>=4.40",
+    "torch",
+    "sentencepiece",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+build = [
+    "pyinstaller>=6.14.2",
+]
+dev = [
+    "pytest",
+    "black",
+    "isort",
+]
+
+[tool.setuptools]
+packages = ["translator"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
